@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="sakura">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MahiroCraft Launcher v1.0.1 — Нативный Minecraft-лаунчер на .NET 10</title>
+  <meta name="description" content="Независимый Minecraft-лаунчер на C#, WPF и .NET 10 (Self-Contained) без Electron. ~100 МБ ОЗУ в простое, темы Sakura, Modern Dark и Новогодняя, Modrinth, Ely.by и встроенный ИИ-помощник.">
+  <meta name="keywords" content="Minecraft, MahiroCraft, Launcher, .NET 10, WPF, Modrinth, Ely.by, Sakura, Minecraft 26.3">
+  <meta name="author" content="_Mah1r0_">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MahiroCraft Launcher v1.0.1 — Нативный Minecraft-лаунчер">
+  <meta property="og:description" content="Клиент на C#, WPF и .NET 10 без Electron. Эстетика Sakura, Modern Dark и Новогодняя, Modrinth в 1 клик, ИИ-помощник и Ely.by.">
+  <meta property="og:type" content="website">
+
+  <!-- Vector SVG Favicon (Sakura blossom, zero emojis) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='28' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23FF7597'/%3E%3Cstop offset='1' stop-color='%2399D6F8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23FFF5F8'/%3E%3Cpath d='M16 5.5c2 3.2 4.4 3.8 7.6 3.8-1.2 3.2-.6 5.6 2.4 7.6-2.8 1.9-3.4 4.3-2.4 7.5-3.2-.2-5.6.5-7.6 3.6-2-3.1-4.4-3.8-7.6-3.6 1-3.2.4-5.6-2.4-7.5 3-2 3.6-4.4 2.4-7.6 3.2 0 5.6-.6 7.6-3.8z' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16.6' r='3.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Nunito & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== INLINE SVG ICON SPRITE (Icons.xaml style) ==================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <defs>
+      <linearGradient id="sakuraBrandGrad" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF6F96"/>
+        <stop offset="100%" stop-color="#8FD0F8"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Brand Sakura Blossom -->
+    <symbol id="ico-sakura" viewBox="0 0 24 24">
+      <path d="M12 2.5C13.6 5.1 15.6 5.6 18.2 5.6C17.2 8.2 17.7 10.2 20.3 11.8C18.1 13.3 17.5 15.3 18.2 18C15.5 17.9 13.6 18.5 12 21.1C10.4 18.5 8.5 17.9 5.8 18C6.5 15.3 5.9 13.3 3.7 11.8C6.3 10.2 6.8 8.2 5.8 5.6C8.4 5.6 10.4 5.1 12 2.5Z" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="11.8" r="2.7" fill="#FFFFFF" opacity="0.92" stroke="none"/>
+    </symbol>
+
+    <!-- Crisp outline Sakura -->
+    <symbol id="ico-flower-line" viewBox="0 0 24 24">
+      <path d="M12 3c1.4 2.4 3.2 2.8 5.6 2.8-.9 2.3-.4 4.1 1.9 5.6-2 1.4-2.5 3.2-1.9 5.6-2.4-.1-4.2.5-5.6 2.8-1.4-2.3-3.2-2.9-5.6-2.8.6-2.4.1-4.2-1.9-5.6 2.3-1.5 2.8-3.3 1.9-5.6 2.4 0 4.2-.4 5.6-2.8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+      <circle cx="12" cy="11.6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/>
+    </symbol>
+
+    <!-- Snowflake -->
+    <symbol id="ico-snowflake" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="2" x2="12" y2="22"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/>
+        <line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/>
+        <polyline points="9.5 4.5 12 7 14.5 4.5"/>
+        <polyline points="9.5 19.5 12 17 14.5 19.5"/>
+        <polyline points="4.5 9.5 7 12 4.5 14.5"/>
+        <polyline points="19.5 9.5 17 12 19.5 14.5"/>
+      </g>
+    </symbol>
+
+    <!-- Particles Off -->
+    <symbol id="ico-ban" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>
+      </g>
+    </symbol>
+
+    <!-- Sun -->
+    <symbol id="ico-sun" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.5"/>
+        <line x1="12" y1="2.5" x2="12" y2="4.5"/>
+        <line x1="12" y1="19.5" x2="12" y2="21.5"/>
+        <line x1="2.5" y1="12" x2="4.5" y2="12"/>
+        <line x1="19.5" y1="12" x2="21.5" y2="12"/>
+        <line x1="5.3" y1="5.3" x2="6.7" y2="6.7"/>
+        <line x1="17.3" y1="17.3" x2="18.7" y2="18.7"/>
+        <line x1="5.3" y1="18.7" x2="6.7" y2="17.3"/>
+        <line x1="17.3" y1="6.7" x2="18.7" y2="5.3"/>
+      </g>
+    </symbol>
+
+    <!-- Moon -->
+    <symbol id="ico-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Pine / New Year tree -->
+    <symbol id="ico-pine" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l-5 6h3l-4 6h4l-3 4h10l-3-4h4l-4-6h3z"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+      </g>
+    </symbol>
+
+    <!-- Download -->
+    <symbol id="ico-download" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </g>
+    </symbol>
+
+    <!-- Play -->
+    <symbol id="ico-play" viewBox="0 0 24 24">
+      <polygon points="7 4.5 19.5 12 7 19.5" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Layers / Instances -->
+    <symbol id="ico-layers" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 3 3 7.8 12 12.6 21 7.8"/>
+        <polyline points="3 12.4 12 17.2 21 12.4"/>
+        <polyline points="3 17 12 21.6 21 17"/>
+      </g>
+    </symbol>
+
+    <!-- Puzzle / Mods -->
+    <symbol id="ico-puzzle" viewBox="0 0 24 24">
+      <path d="M19.4 13a1.5 1.5 0 0 0 .2 0h.4a2 2 0 0 1 0 4h-.4a1.5 1.5 0 0 0-1.6 1.6v.4a2 2 0 0 1-2 2h-3.4a1.4 1.4 0 0 1-1.3-1.7 1.8 1.8 0 0 0-3.5 0 1.4 1.4 0 0 1-1.3 1.7H4a2 2 0 0 1-2-2v-3.4a1.4 1.4 0 0 1 1.7-1.3 1.8 1.8 0 0 0 0-3.5A1.4 1.4 0 0 1 2 9.4V6a2 2 0 0 1 2-2h3.4a1.4 1.4 0 0 0 1.3-1.7 1.8 1.8 0 0 1 3.5 0A1.4 1.4 0 0 0 13.5 4H17a2 2 0 0 1 2 2v3.4a1.5 1.5 0 0 0 .4 1.6z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Sparkle / Shaders / AI -->
+    <symbol id="ico-sparkle" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.9 5.3L19.2 10l-5.3 1.9L12 17.2l-1.9-5.3L4.8 10l5.3-1.7z"/>
+        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>
+      </g>
+    </symbol>
+
+    <!-- Image / Screenshots -->
+    <symbol id="ico-image" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <circle cx="8.5" cy="9.5" r="1.5"/>
+        <path d="M21 15l-4.5-4.5L7 20"/>
+      </g>
+    </symbol>
+
+    <!-- Terminal / Logs -->
+    <symbol id="ico-terminal" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <polyline points="7.5 9.5 10.5 12 7.5 14.5"/>
+        <line x1="12.5" y1="14.5" x2="16.5" y2="14.5"/>
+      </g>
+    </symbol>
+
+    <!-- User / Accounts -->
+    <symbol id="ico-user" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>
+      </g>
+    </symbol>
+
+    <!-- Users / Community -->
+    <symbol id="ico-users" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9.5" cy="8" r="3.5"/>
+        <path d="M3 19.5c0-3.4 2.9-5.8 6.5-5.8s6.5 2.4 6.5 5.8"/>
+        <path d="M16 5.2a3.3 3.3 0 0 1 0 5.8"/>
+        <path d="M18.2 14.2c1.8.8 2.8 2.4 2.8 4.8"/>
+      </g>
+    </symbol>
+
+    <!-- Settings / Gear -->
+    <symbol id="ico-settings" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </g>
+    </symbol>
+
+    <!-- AI Bot / Assistant -->
+    <symbol id="ico-bot" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="8" width="16" height="11" rx="3.5"/>
+        <line x1="12" y1="4.5" x2="12" y2="8"/>
+        <circle cx="12" cy="3.5" r="1.2"/>
+        <circle cx="9.2" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="14.8" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- Palette -->
+    <symbol id="ico-palette" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a9 9 0 0 0 0 18h1.5a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3H18a3 3 0 0 0 3-3A8.6 8.6 0 0 0 12 3z"/>
+        <circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="10.2" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="14.5" cy="7.8" r="1" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- Sliders / Animation speed -->
+    <symbol id="ico-sliders" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <circle cx="9" cy="7" r="2.2" fill="var(--bg-card)"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <circle cx="15" cy="12" r="2.2" fill="var(--bg-card)"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+        <circle cx="11" cy="17" r="2.2" fill="var(--bg-card)"/>
+      </g>
+    </symbol>
+
+    <!-- Zap / Speed -->
+    <symbol id="ico-zap" viewBox="0 0 24 24">
+      <polygon points="13 2 4 14 11 14 10 22 20 10 13 10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Shield / Security -->
+    <symbol id="ico-shield" viewBox="0 0 24 24">
+      <path d="M12 2.8l7.5 3.1v5.8c0 4.8-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.7-7.5-9.5V5.9z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+      <polyline points="8.8 12.2 11 14.4 15.4 9.8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Lock -->
+    <symbol id="ico-lock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+      </g>
+    </symbol>
+
+    <!-- Question / FAQ -->
+    <symbol id="ico-help" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9.6 9.3a2.6 2.6 0 0 1 4.9.9c0 1.8-2.5 2.4-2.5 3.8"/>
+        <circle cx="12" cy="17.2" r="0.7" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- Search -->
+    <symbol id="ico-search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.8"/>
+        <line x1="16.2" y1="16.2" x2="20.5" y2="20.5"/>
+      </g>
+    </symbol>
+
+    <!-- Cube / Instance Icon -->
+    <symbol id="ico-cube" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2z"/>
+        <polyline points="4 7.2 12 11.6 20 7.2"/>
+        <line x1="12" y1="11.6" x2="12" y2="21.2"/>
+      </g>
+    </symbol>
+
+    <!-- Check -->
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <polyline points="5 12.5 9.8 17.3 19.2 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Close / X -->
+    <symbol id="ico-close" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </g>
+    </symbol>
+
+    <!-- Minimize -->
+    <symbol id="ico-win-min" viewBox="0 0 24 24">
+      <line x1="6" y1="12" x2="18" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Maximize -->
+    <symbol id="ico-win-max" viewBox="0 0 24 24">
+      <rect x="6.5" y="6.5" width="11" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+
+    <!-- File / Document -->
+    <symbol id="ico-file" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 3 14 8 19 8"/>
+        <line x1="9" y1="13" x2="15" y2="13"/>
+        <line x1="9" y1="16.5" x2="13" y2="16.5"/>
+      </g>
+    </symbol>
+
+    <!-- Scale / Legal -->
+    <symbol id="ico-scale" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="3" x2="12" y2="20"/>
+        <line x1="7" y1="20" x2="17" y2="20"/>
+        <line x1="5" y1="7" x2="19" y2="7"/>
+        <path d="M5 7l-2.5 5.5h5z"/>
+        <path d="M19 7l-2.5 5.5h5z"/>
+      </g>
+    </symbol>
+
+    <!-- Info Circle -->
+    <symbol id="ico-info" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="12" y1="11" x2="12" y2="16.5"/>
+        <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- Warning / Alert -->
+    <symbol id="ico-alert" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.5l9.2 16a1 1 0 0 1-.87 1.5H3.67a1 1 0 0 1-.87-1.5z"/>
+        <line x1="12" y1="9.5" x2="12" y2="14"/>
+        <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- Megaphone -->
+    <symbol id="ico-megaphone" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 11v2a2 2 0 0 0 2 2h2l5 4V5L8 9H6a2 2 0 0 0-2 2z"/>
+        <path d="M16.5 9.2a4.5 4.5 0 0 1 0 5.6"/>
+      </g>
+    </symbol>
+
+    <!-- Hash -->
+    <symbol id="ico-hash" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="5" y1="9" x2="19" y2="9"/>
+        <line x1="4" y1="15" x2="18" y2="15"/>
+        <line x1="10" y1="4" x2="8" y2="20"/>
+        <line x1="16" y1="4" x2="14" y2="20"/>
+      </g>
+    </symbol>
+
+    <!-- CPU / Chip -->
+    <symbol id="ico-cpu" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="6" width="12" height="12" rx="2.5"/>
+        <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+        <line x1="9" y1="2.5" x2="9" y2="6"/><line x1="15" y1="2.5" x2="15" y2="6"/>
+        <line x1="9" y1="18" x2="9" y2="21.5"/><line x1="15" y1="18" x2="15" y2="21.5"/>
+        <line x1="2.5" y1="9" x2="6" y2="9"/><line x1="2.5" y1="15" x2="6" y2="15"/>
+        <line x1="18" y1="9" x2="21.5" y2="9"/><line x1="18" y1="15" x2="21.5" y2="15"/>
+      </g>
+    </symbol>
+
+    <!-- Folder -->
+    <symbol id="ico-folder" viewBox="0 0 24 24">
+      <path d="M3 6.5a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Message / Chat -->
+    <symbol id="ico-chat" viewBox="0 0 24 24">
+      <path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4.5h2A7.5 7.5 0 0 1 20 12z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Send -->
+    <symbol id="ico-send" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="21.5" y1="2.5" x2="11" y2="13"/>
+        <polygon points="21.5 2.5 14.8 21.5 11 13 2.5 9.2 21.5 2.5"/>
+      </g>
+    </symbol>
+
+    <!-- Chevron Down -->
+    <symbol id="ico-chevron-down" viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Arrow Left -->
+    <symbol id="ico-arrow-left" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="11.5 18.5 5 12 11.5 5.5"/>
+      </g>
+    </symbol>
+
+    <!-- Heart / Care -->
+    <symbol id="ico-heart" viewBox="0 0 24 24">
+      <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 7.5 3.1c0 5.5-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Windows Logo -->
+    <symbol id="ico-windows" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+    </symbol>
+
+    <!-- Discord Logo -->
+    <symbol id="ico-discord" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+    </symbol>
+
+    <!-- Telegram Logo -->
+    <symbol id="ico-telegram" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .29z"/>
+    </symbol>
+
+    <!-- GitHub Logo -->
+    <symbol id="ico-github" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+    </symbol>
+
+    <!-- Sword / Conflict -->
+    <symbol id="ico-conflict" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 4.5l5 5-9.5 9.5H5v-5z"/>
+        <line x1="12.5" y1="6.5" x2="17.5" y2="11.5"/>
+        <line x1="4" y1="19" x2="9" y2="14"/>
+      </g>
+    </symbol>
+
+    <!-- Mystery Lock / ??? -->
+    <symbol id="ico-mystery" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="16" height="10.5" rx="3"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+        <circle cx="12" cy="15.2" r="1.4"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Background Particle Canvas (Sakura / Snowflakes — FPS-capped & visibility-paused) -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Glow Effects -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+  <!-- New Year Vector Branch & Garland (visible only in data-theme="newyear") -->
+  <div class="newyear-decor" aria-hidden="true">
+    <svg viewBox="0 0 1440 96" preserveAspectRatio="none" class="garland-svg">
+      <!-- Subtle pine twig left -->
+      <path d="M-8 10 C 60 22, 130 34, 215 26" stroke="#2D5F4E" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M22 14 L8 34 M42 18 L28 38 M65 22 L52 44 M88 26 L77 48 M112 28 L104 50 M136 30 L132 52 M162 30 L166 50 M186 28 L196 46" stroke="#3B7D65" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M36 16 L44 4 M64 21 L76 7 M96 27 L110 10 M132 30 L146 13 M168 30 L182 14" stroke="#4D9B7E" stroke-width="2" stroke-linecap="round"/>
+      <!-- Subtle pine twig right -->
+      <path d="M1448 10 C 1380 22, 1310 34, 1225 26" stroke="#2D5F4E" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M1418 14 L1432 34 M1398 18 L1412 38 M1375 22 L1388 44 M1352 26 L1363 48 M1328 28 L1336 50 M1304 30 L1308 52 M1278 30 L1274 50 M1254 28 L1244 46" stroke="#3B7D65" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M1404 16 L1396 4 M1376 21 L1364 7 M1344 27 L1330 10 M1308 30 L1294 13 M1272 30 L1258 14" stroke="#4D9B7E" stroke-width="2" stroke-linecap="round"/>
+      <!-- Soft garland wire -->
+      <path d="M0 16 Q 180 60 360 18 T 720 18 T 1080 18 T 1440 16" stroke="rgba(180,210,235,0.45)" stroke-width="1.6" fill="none"/>
+      <!-- Garland bulbs -->
+      <circle class="bulb b-warm" cx="90" cy="36" r="4"/>
+      <circle class="bulb b-ice" cx="180" cy="40" r="3.8"/>
+      <circle class="bulb b-rose" cx="270" cy="34" r="4"/>
+      <circle class="bulb b-warm" cx="450" cy="38" r="3.8"/>
+      <circle class="bulb b-ice" cx="540" cy="41" r="4"/>
+      <circle class="bulb b-mint" cx="630" cy="35" r="3.8"/>
+      <circle class="bulb b-rose" cx="810" cy="35" r="3.8"/>
+      <circle class="bulb b-warm" cx="900" cy="41" r="4"/>
+      <circle class="bulb b-ice" cx="990" cy="38" r="3.8"/>
+      <circle class="bulb b-mint" cx="1170" cy="34" r="4"/>
+      <circle class="bulb b-warm" cx="1260" cy="40" r="3.8"/>
+      <circle class="bulb b-rose" cx="1350" cy="36" r="4"/>
+    </svg>
+  </div>
+
+  <!-- ==================== HEADER / НАВИГАЦИЯ ==================== -->
+  <header class="site-header" id="header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#" class="logo-brand" aria-label="MahiroCraft главная">
+        <div class="logo-icon-box">
+          <svg class="flower-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5C13.6 5.1 15.6 5.6 18.2 5.6C17.2 8.2 17.7 10.2 20.3 11.8C18.1 13.3 17.5 15.3 18.2 18C15.5 17.9 13.6 18.5 12 21.1C10.4 18.5 8.5 17.9 5.8 18C6.5 15.3 5.9 13.3 3.7 11.8C6.3 10.2 6.8 8.2 5.8 5.6C8.4 5.6 10.4 5.1 12 2.5Z" fill="url(#sakuraBrandGrad)"/>
+            <circle cx="12" cy="11.8" r="2.7" fill="#FFFFFF" opacity="0.95"/>
+          </svg>
+        </div>
+        <div class="logo-text-group">
+          <span class="logo-title">Mahiro<span>Craft</span></span>
+          <span class="badge-dotnet">v1.0.1</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav-menu" id="navMenu" aria-label="Основная навигация">
+        <a href="#about" class="nav-link">О лаунчере</a>
+        <a href="#whats-new" class="nav-link">Что нового</a>
+        <a href="#features" class="nav-link">Возможности</a>
+        <a href="#ai-assistant" class="nav-link">ИИ-Помощник</a>
+        <a href="#customization" class="nav-link">Темы</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#community" class="nav-link">Сообщество</a>
+      </nav>
+
+      <!-- Header Controls: Particles, Theme & CTA -->
+      <div class="header-actions">
+        <button class="btn-icon-control" id="particleToggleBtn" title="Переключить частицы: Сакура / Снежинки / Выкл" aria-label="Эффект частиц">
+          <svg class="ui-ico" id="particleHeaderSvg"><use href="#ico-flower-line"/></svg>
+        </button>
+
+        <button class="btn-icon-control" id="themeToggleBtn" title="Сменить тему: Sakura / Modern Dark / Новогодняя" aria-label="Переключение темы">
+          <svg class="ui-ico" id="themeHeaderSvg"><use href="#ico-sun"/></svg>
+        </button>
+
+        <button class="btn btn-primary btn-sm btn-sheen header-download-btn" onclick="openDownloadModal()">
+          <svg class="ui-ico ui-ico-sm"><use href="#ico-download"/></svg>
+          <span>Скачать</span>
+        </button>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Открыть мобильное меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-nav-links">
+      <a href="#about" class="mobile-link">О лаунчере</a>
+      <a href="#whats-new" class="mobile-link">Что нового в v1.0.1</a>
+      <a href="#features" class="mobile-link">Возможности</a>
+      <a href="#ai-assistant" class="mobile-link">ИИ-Помощник</a>
+      <a href="#customization" class="mobile-link">Темы</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="#community" class="mobile-link">Сообщество</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <button class="btn btn-primary btn-sheen w-full" onclick="openDownloadModal()">
+        <svg class="ui-ico ui-ico-sm"><use href="#ico-download"/></svg>
+        <span>Скачать лаунчер (v1.0.1)</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section" id="about">
+      <div class="container hero-container">
+
+        <!-- Hero Text -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text">Релиз v1.0.1 • Minecraft 26.3 Ready</span>
+            <svg class="ui-ico ui-ico-xs badge-ico"><use href="#ico-sakura"/></svg>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-main">MahiroCraft</span>
+            <span class="title-sub">лёгкий нативный Minecraft-лаунчер на .NET 10</span>
+          </h1>
+
+          <p class="hero-description">
+            Написан на <strong>C#</strong>, <strong>WPF</strong> и <strong>.NET 10</strong> (Self-Contained, Obfuscar) без Electron.
+            Аккуратная эстетика <strong>Sakura</strong>, реальные <strong>~100 МБ ОЗУ</strong> в простое,
+            автопауза эффектов в фоне и встроенный ИИ-помощник.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-lg btn-sheen" onclick="openDownloadModal()">
+              <svg class="windows-svg"><use href="#ico-windows"/></svg>
+              <div class="btn-text-col">
+                <span class="btn-main-label">Скачать v1.0.1</span>
+                <span class="btn-sub-label">Windows 10/11 x64 • Setup ~280 МБ / Portable ~64 МБ</span>
+              </div>
+            </button>
+
+            <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              <svg class="discord-svg"><use href="#ico-discord"/></svg>
+              <span>Discord</span>
+            </a>
+          </div>
+
+          <!-- Real Task Manager Metrics Bar -->
+          <div class="hero-stats" aria-label="Реальные замеры производительности">
+            <div class="stat-item">
+              <span class="stat-number">~100 МБ</span>
+              <span class="stat-label">ОЗУ в простое (Task Manager)</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">0.4% / 2.8%</span>
+              <span class="stat-label">CPU / GPU с эффектами (RTX 5060)</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">0% / 0%</span>
+              <span class="stat-label">CPU / GPU при автопаузе в фоне</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== INTERACTIVE LAUNCHER PREVIEW MOCKUP (v1.0.1) ==================== -->
+        <div class="hero-mockup-wrapper">
+          <div class="launcher-window-frame">
+            <!-- Window Titlebar -->
+            <div class="launcher-titlebar">
+              <div class="titlebar-left">
+                <svg class="window-sakura"><use href="#ico-sakura"/></svg>
+                <span class="titlebar-title">MahiroCraft v1.0.1 — C# • WPF • .NET 10</span>
+              </div>
+              <div class="titlebar-controls" aria-hidden="true">
+                <span class="win-btn win-min"><svg class="win-ico"><use href="#ico-win-min"/></svg></span>
+                <span class="win-btn win-max"><svg class="win-ico"><use href="#ico-win-max"/></svg></span>
+                <span class="win-btn win-close"><svg class="win-ico"><use href="#ico-close"/></svg></span>
+              </div>
+            </div>
+
+            <!-- Launcher App Body (exact v1.0.1 sidebar + bottom block + main panel) -->
+            <div class="launcher-app-body">
+              <!-- Left Sidebar (8 tabs + bottom block) -->
+              <aside class="launcher-sidebar">
+                <nav class="launcher-nav" id="mockupSidebarNav" aria-label="Разделы макета лаунчера">
+                  <span class="sidebar-active-pill" id="sidebarActivePill" aria-hidden="true"></span>
+
+                  <button type="button" class="launcher-nav-item active" data-tab="tab-play">
+                    <svg class="nav-ico"><use href="#ico-play"/></svg>
+                    <span>Играть / Сборки</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-mods">
+                    <svg class="nav-ico"><use href="#ico-puzzle"/></svg>
+                    <span>Моды (Modrinth)</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-shaders">
+                    <svg class="nav-ico"><use href="#ico-sparkle"/></svg>
+                    <span>Шейдеры и Пакеты</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-screenshots">
+                    <svg class="nav-ico"><use href="#ico-image"/></svg>
+                    <span>Скриншоты</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-logs">
+                    <svg class="nav-ico"><use href="#ico-terminal"/></svg>
+                    <span>Логи и Консоль</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-accounts">
+                    <svg class="nav-ico"><use href="#ico-user"/></svg>
+                    <span>Аккаунты</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-community">
+                    <svg class="nav-ico"><use href="#ico-users"/></svg>
+                    <span>Сообщество</span>
+                  </button>
+                  <button type="button" class="launcher-nav-item" data-tab="tab-settings">
+                    <svg class="nav-ico"><use href="#ico-settings"/></svg>
+                    <span>Настройки</span>
+                  </button>
+                </nav>
+
+                <!-- Bottom Sidebar Block: AI, Theme, Ely.by Profile -->
+                <div class="launcher-sidebar-bottom">
+                  <div class="sidebar-util-row">
+                    <button type="button" class="sidebar-util-btn" id="mockupAiBtn" data-tab="tab-ai" title="ИИ-Помощник">
+                      <svg class="util-ico"><use href="#ico-bot"/></svg>
+                      <span>ИИ-Помощник</span>
+                    </button>
+                    <button type="button" class="sidebar-theme-btn" id="mockupThemeBtn" onclick="toggleAppTheme()" title="Сменить тему оформления" aria-label="Сменить тему в макете">
+                      <svg class="util-ico"><use href="#ico-palette"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="launcher-user-mini">
+                    <div class="user-avatar-wrap">
+                      <svg viewBox="0 0 40 40" class="user-avatar-svg" aria-hidden="true">
+                        <rect width="40" height="40" rx="12" fill="var(--accent-pink-light)"/>
+                        <circle cx="20" cy="15.5" r="6.5" fill="var(--accent-pink)"/>
+                        <path d="M9.5 34c0-5.8 4.7-9.5 10.5-9.5s10.5 3.7 10.5 9.5" fill="var(--accent-pink)" opacity="0.82"/>
+                      </svg>
+                      <span class="user-status-dot"></span>
+                    </div>
+                    <div class="user-info-text">
+                      <span class="user-name">Mahiro_Oyama</span>
+                      <span class="badge-ely">Ely.by • Онлайн</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Main Content Panel Inside Mockup -->
+              <div class="launcher-main-panel">
+
+                <!-- TAB: PLAY / INSTANCES -->
+                <div class="launcher-tab-content active" id="tab-play">
+                  <div class="instance-hero-card">
+                    <div class="inst-hero-top">
+                      <div class="inst-vector-avatar" id="selectedInstAvatar">
+                        <svg class="ui-ico ui-ico-lg"><use href="#ico-sakura"/></svg>
+                      </div>
+                      <div class="inst-hero-meta">
+                        <span class="inst-kicker">Активная сборка • Свои иконки 256×256</span>
+                        <h3 class="inst-hero-title" id="selectedInstTitle">Sakura Pack 26.3</h3>
+                        <p class="inst-hero-sub" id="selectedInstSub">Minecraft 26.3 • Fabric • Настроенный профиль графики</p>
+                      </div>
+                    </div>
+
+                    <div class="inst-hero-bottom">
+                      <div class="inst-chips">
+                        <span class="chip">MC 26.3</span>
+                        <span class="chip">Fabric</span>
+                        <span class="chip">.NET 10</span>
+                      </div>
+                      <button type="button" class="btn-launcher-play btn-sheen" id="launcherPlayBtn" onclick="simulateGameLaunch()">
+                        <svg class="play-svg"><use href="#ico-play"/></svg>
+                        <span id="playBtnText">Играть</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="tab-header-inline">
+                    <h4>Мои сборки</h4>
+                    <button type="button" class="btn-tiny-ghost" onclick="mockCreateInstance()">+ Новая сборка</button>
+                  </div>
+
+                  <div class="instances-list">
+                    <div class="instance-row active">
+                      <div class="inst-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-sakura"/></svg></div>
+                      <div class="inst-info">
+                        <strong>Sakura Pack 26.3</strong>
+                        <span>Fabric 26.3 • 6 ГБ ОЗУ</span>
+                      </div>
+                      <span class="inst-status current">Выбрано</span>
+                    </div>
+                    <div class="instance-row">
+                      <div class="inst-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-cube"/></svg></div>
+                      <div class="inst-info">
+                        <strong>Vanilla Pure 26.3</strong>
+                        <span>Чистый клиент • 4 ГБ ОЗУ</span>
+                      </div>
+                      <button type="button" class="btn-tiny-ghost" onclick="switchActiveInstance(this, 'Vanilla Pure 26.3', 'Minecraft 26.3 • Vanilla • Чистый клиент')">Выбрать</button>
+                    </div>
+                    <div class="instance-row">
+                      <div class="inst-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-layers"/></svg></div>
+                      <div class="inst-info">
+                        <strong>NeoForge Adventure</strong>
+                        <span>NeoForge 26.3 • 8 ГБ ОЗУ</span>
+                      </div>
+                      <button type="button" class="btn-tiny-ghost" onclick="switchActiveInstance(this, 'NeoForge Adventure', 'Minecraft 26.3 • NeoForge • Игровой профиль')">Выбрать</button>
+                    </div>
+                  </div>
+
+                  <div class="mockup-perf-strip">
+                    <span><svg class="ui-ico ui-ico-xs"><use href="#ico-cpu"/></svg> ~100 МБ ОЗУ</span>
+                    <span>0.4% CPU / 2.8% GPU</span>
+                    <span>Фон: 0%</span>
+                  </div>
+                </div>
+
+                <!-- TAB: MODRINTH -->
+                <div class="launcher-tab-content" id="tab-mods">
+                  <div class="tab-header-inline">
+                    <div class="mod-search-mock">
+                      <svg class="ui-ico ui-ico-xs"><use href="#ico-search"/></svg>
+                      <input type="text" value="Sodium" readonly aria-label="Поиск модов">
+                    </div>
+                    <span class="mod-count">Modrinth API</span>
+                  </div>
+                  <div class="mods-mock-list">
+                    <div class="mod-item">
+                      <div class="mod-logo"><svg class="ui-ico ui-ico-sm"><use href="#ico-zap"/></svg></div>
+                      <div class="mod-text">
+                        <div class="mod-title-row">
+                          <strong>Sodium</strong>
+                          <span class="mod-cat">Оптимизация</span>
+                        </div>
+                        <p>Современный движок рендеринга для высокого FPS.</p>
+                      </div>
+                      <button type="button" class="btn-installed" onclick="toggleModInstall(this)">Установлено</button>
+                    </div>
+                    <div class="mod-item">
+                      <div class="mod-logo"><svg class="ui-ico ui-ico-sm"><use href="#ico-sparkle"/></svg></div>
+                      <div class="mod-text">
+                        <div class="mod-title-row">
+                          <strong>Iris Shaders</strong>
+                          <span class="mod-cat">Шейдеры</span>
+                        </div>
+                        <p>Загрузчик шейдерпаков, совместимый с Sodium.</p>
+                      </div>
+                      <button type="button" class="btn-install" onclick="toggleModInstall(this)">Установить</button>
+                    </div>
+                    <div class="mod-item">
+                      <div class="mod-logo"><svg class="ui-ico ui-ico-sm"><use href="#ico-layers"/></svg></div>
+                      <div class="mod-text">
+                        <div class="mod-title-row">
+                          <strong>Lithium</strong>
+                          <span class="mod-cat">Логика</span>
+                        </div>
+                        <p>Оптимизация игровой физики и тиков без изменений механик.</p>
+                      </div>
+                      <button type="button" class="btn-installed" onclick="toggleModInstall(this)">Установлено</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB: SHADERS & RESOURCEPACKS -->
+                <div class="launcher-tab-content" id="tab-shaders">
+                  <div class="tab-header-inline">
+                    <h4>Шейдеры и Пакеты ресурсов</h4>
+                    <span class="mod-count">1-клик</span>
+                  </div>
+                  <div class="shaders-grid">
+                    <div class="shader-card active">
+                      <div class="shader-thumb thumb-sakura"><svg class="ui-ico ui-ico-lg"><use href="#ico-sakura"/></svg></div>
+                      <div class="shader-body">
+                        <strong>BSL Shaders</strong>
+                        <p>Мягкий свет, тёплые тени и лёгкая атмосфера.</p>
+                        <span class="badge-active">Активен</span>
+                      </div>
+                    </div>
+                    <div class="shader-card">
+                      <div class="shader-thumb thumb-sky"><svg class="ui-ico ui-ico-lg"><use href="#ico-sparkle"/></svg></div>
+                      <div class="shader-body">
+                        <strong>Complementary</strong>
+                        <p>Баланс чёткости, воды и ванильного стиля.</p>
+                        <button type="button" class="btn-tiny" onclick="mockShaderApply(this)">Применить</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB: SCREENSHOTS -->
+                <div class="launcher-tab-content" id="tab-screenshots">
+                  <div class="tab-header-inline">
+                    <h4>Скриншоты сборок</h4>
+                    <span class="mod-count">Папка игры</span>
+                  </div>
+                  <div class="screenshots-grid">
+                    <div class="shot-card shot-a">
+                      <svg class="ui-ico"><use href="#ico-image"/></svg>
+                      <span>spawn_sakura.png</span>
+                    </div>
+                    <div class="shot-card shot-b">
+                      <svg class="ui-ico"><use href="#ico-image"/></svg>
+                      <span>evening_lake.png</span>
+                    </div>
+                    <div class="shot-card shot-c">
+                      <svg class="ui-ico"><use href="#ico-image"/></svg>
+                      <span>winter_base.png</span>
+                    </div>
+                    <div class="shot-card shot-d">
+                      <svg class="ui-ico"><use href="#ico-image"/></svg>
+                      <span>shader_test.png</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB: LOGS & CONSOLE -->
+                <div class="launcher-tab-content" id="tab-logs">
+                  <div class="tab-header-inline">
+                    <h4>Логи и Консоль</h4>
+                    <span class="badge-clean">Ошибок нет</span>
+                  </div>
+                  <div class="log-console-mock">
+                    <div class="log-row info"><span class="log-t">[12:44:01] [INFO]</span> MahiroCraft v1.0.1 (.NET 10 Self-Contained) ready.</div>
+                    <div class="log-row info"><span class="log-t">[12:44:02] [INFO]</span> Theme loaded: active palette &amp; particle limit applied.</div>
+                    <div class="log-row info"><span class="log-t">[12:44:03] [INFO]</span> Ely.by session verified: Mahiro_Oyama.</div>
+                    <div class="log-row success"><span class="log-t">[12:44:04] [OK]</span> Instance files verified for Minecraft 26.3.</div>
+                    <div class="log-row info"><span class="log-t">[12:44:05] [IDLE]</span> Effects auto-pause enabled when unfocused (0% CPU/GPU).</div>
+                  </div>
+                </div>
+
+                <!-- TAB: ACCOUNTS -->
+                <div class="launcher-tab-content" id="tab-accounts">
+                  <div class="tab-header-inline">
+                    <h4>Аккаунты</h4>
+                    <span class="mod-count">Ely.by / Оффлайн</span>
+                  </div>
+                  <div class="instances-list">
+                    <div class="instance-row active">
+                      <div class="inst-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-user"/></svg></div>
+                      <div class="inst-info">
+                        <strong>Mahiro_Oyama</strong>
+                        <span>Ely.by • Скин и плащ активны</span>
+                      </div>
+                      <span class="inst-status current">Активен</span>
+                    </div>
+                    <div class="instance-row">
+                      <div class="inst-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-user"/></svg></div>
+                      <div class="inst-info">
+                        <strong>Local_Player</strong>
+                        <span>Автономный оффлайн-режим</span>
+                      </div>
+                      <span class="mod-cat">Оффлайн</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB: COMMUNITY -->
+                <div class="launcher-tab-content" id="tab-community">
+                  <div class="tab-header-inline">
+                    <h4>Сообщество</h4>
+                  </div>
+                  <div class="mock-comm-card">
+                    <div class="mock-comm-head">
+                      <span class="mock-dc-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-discord"/></svg></span>
+                      <div>
+                        <strong>MahiroCraft Discord</strong>
+                        <p>Новости обновлений, сборки и поддержка</p>
+                      </div>
+                    </div>
+                    <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer" class="btn-tiny">Открыть сервер</a>
+                  </div>
+                  <div class="mockup-perf-strip">
+                    <span>Telegram — скоро</span>
+                    <span>GitHub — скоро</span>
+                  </div>
+                </div>
+
+                <!-- TAB: SETTINGS -->
+                <div class="launcher-tab-content" id="tab-settings">
+                  <div class="tab-header-inline">
+                    <h4>Настройки лаунчера</h4>
+                    <span class="mod-count">v1.0.1</span>
+                  </div>
+                  <div class="mock-settings-list">
+                    <div class="mock-setting-item">
+                      <div class="mock-setting-head">
+                        <span>Скорость анимаций</span>
+                        <strong class="speed-readout" data-speed-readout>1.0×</strong>
+                      </div>
+                      <input type="range" class="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" data-speed-slider aria-label="Скорость анимаций в макете">
+                    </div>
+                    <div class="mock-setting-item row-between">
+                      <span>Аватарки сборок</span>
+                      <span class="mod-cat">PNG / JPG / WEBP → 256×256</span>
+                    </div>
+                    <div class="mock-setting-item row-between">
+                      <span>Дополнительная тема</span>
+                      <span class="mod-cat mystery-pill">???</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB: AI HELPER (opened from bottom sidebar button) -->
+                <div class="launcher-tab-content" id="tab-ai">
+                  <div class="tab-header-inline">
+                    <h4>ИИ-Помощник (Mahiro-Helper)</h4>
+                    <span class="ai-status-pill">Текстовые подсказки</span>
+                  </div>
+                  <div class="ai-mini-dialog">
+                    <div class="ai-bubble user">
+                      <span>Почему вылетел клиент при запуске с шейдером?</span>
+                    </div>
+                    <div class="ai-bubble assistant">
+                      <div class="ai-av-mini"><svg class="ui-ico ui-ico-sm"><use href="#ico-bot"/></svg></div>
+                      <div class="ai-txt">
+                        <strong>Mahiro-Helper:</strong>
+                        <p>В логе есть конфликт рендера. Проверьте совместимость Sodium и Iris с Minecraft 26.3 и обновите шейдерпак.</p>
+                        <button type="button" class="btn-tiny-pink" onclick="mockAiTip(this)">Показать шаги</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative Floating Card -->
+          <div class="mockup-float-badge">
+            <span class="float-icon"><svg class="ui-ico"><use href="#ico-zap"/></svg></span>
+            <div>
+              <strong>0% Electron</strong>
+              <p>C# • WPF • .NET 10</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ: ЧТО НОВОГО В v1.0.1 ==================== -->
+    <section class="section whats-new-section" id="whats-new">
+      <div class="container">
+        <div class="section-header text-center compact-header">
+          <div class="section-tag">
+            <svg class="ui-ico ui-ico-xs"><use href="#ico-sparkle"/></svg>
+            <span>Релиз v1.0.1</span>
+          </div>
+          <h2 class="section-title">Что нового в v1.0.1</h2>
+          <p class="section-subtitle">
+            Фокус обновления — тактильная плавность интерфейса, персонализация сборок и аккуратная работа в фоне.
+          </p>
+        </div>
+
+        <div class="whats-new-grid">
+          <article class="new-card">
+            <div class="new-card-ico ico-pink"><svg class="ui-ico"><use href="#ico-sparkle"/></svg></div>
+            <h3>Плавные микроанимации</h3>
+            <p>Press-squish с пружинным возвратом на кнопках, однократный диагональный блик на главных CTA, мягкий цветной hover и единая скользящая плашка активной вкладки в сайдбаре.</p>
+          </article>
+
+          <article class="new-card">
+            <div class="new-card-ico ico-sky"><svg class="ui-ico"><use href="#ico-sliders"/></svg></div>
+            <h3>Скорость анимаций 0.5× – 2.0×</h3>
+            <p>Отдельный ползунок в настройках лаунчера меняет темп всех переходов на лету — можно ускорить отклик или сделать анимации максимально плавными.</p>
+          </article>
+
+          <article class="new-card">
+            <div class="new-card-ico ico-mint"><svg class="ui-ico"><use href="#ico-image"/></svg></div>
+            <h3>Свои аватарки для сборок</h3>
+            <p>Поддержка <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code> и <code>.webp</code> с авто-масштабированием до <code>256×256</code> PNG прямо в папке сборки и кнопкой сброса на векторную иконку.</p>
+          </article>
+
+          <article class="new-card">
+            <div class="new-card-ico ico-lilac"><svg class="ui-ico"><use href="#ico-flower-line"/></svg></div>
+            <h3>Улучшенные частицы с автопаузой</h3>
+            <p>Лепестки сакуры и снежинки с лимитом кадров и автоматической паузой при сворачивании или потере фокуса окна: 0% CPU и 0% GPU в фоне.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ: ПРЕИМУЩЕСТВА ("ЧТО ПОД КАПОТОМ") ==================== -->
+    <section class="section tech-features-section" id="features">
+      <div class="container">
+
+        <div class="section-header text-center">
+          <div class="section-tag">
+            <svg class="ui-ico ui-ico-xs"><use href="#ico-cpu"/></svg>
+            <span>Архитектура</span>
+          </div>
+          <h2 class="section-title">Что под капотом MahiroCraft?</h2>
+          <p class="section-subtitle">
+            Без тяжёлых браузерных оболочек и рекламы — чистая десктопная разработка на современном .NET 10.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Card 1 -->
+          <div class="feature-card">
+            <div class="card-icon-wrap icon-dotnet"><svg class="ui-ico ui-ico-md"><use href="#ico-cpu"/></svg></div>
+            <div class="card-tag">Нативный клиент</div>
+            <h3 class="card-title">C#, WPF и .NET 10</h3>
+            <p class="card-desc">
+              Self-Contained сборка для Windows 10/11 x64 с обфускацией Obfuscar. Существенно легче Electron-лаунчеров: около 100 МБ ОЗУ в простое по реальным замерам в Task Manager.
+            </p>
+            <ul class="feature-bullets">
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>~0.4% CPU и ~2.8% GPU с эффектами (RTX 5060)</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Автопауза в фоне: 0% CPU и 0% GPU</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Единый установщик Sakura и лёгкий Portable ZIP</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="feature-card featured-glow">
+            <div class="featured-badge">Встроен</div>
+            <div class="card-icon-wrap icon-ai"><svg class="ui-ico ui-ico-md"><use href="#ico-bot"/></svg></div>
+            <div class="card-tag">Умный ассистент</div>
+            <h3 class="card-title">ИИ-Помощник (Mahiro-Helper)</h3>
+            <p class="card-desc">
+              Встроенный помощник помогает разбирать краш-логи, объясняет частые ошибки запуска и подсказывает, как подобрать память и совместимые версии модов.
+            </p>
+            <ul class="feature-bullets">
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Разбор сбоев вроде Exit Code 1 и конфликтов рендера</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Советы по настройке ОЗУ и флагов запуска</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Понятные текстовые подсказки на русском языке</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="feature-card">
+            <div class="card-icon-wrap icon-modrinth"><svg class="ui-ico ui-ico-md"><use href="#ico-puzzle"/></svg></div>
+            <div class="card-tag">Без браузера</div>
+            <h3 class="card-title">Моды, шейдеры и пакеты Modrinth</h3>
+            <p class="card-desc">
+              Поиск и установка модов, шейдеров и ресурспаков прямо внутри лаунчера через Modrinth — отдельные вкладки «Моды» и «Шейдеры и Пакеты» с удобной фильтрацией.
+            </p>
+            <ul class="feature-bullets">
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Установка зависимостей вместе с модом</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Фильтр под версию Minecraft 26.3 и загрузчик</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Без ручной распаковки архивов</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="feature-card">
+            <div class="card-icon-wrap icon-boxes"><svg class="ui-ico ui-ico-md"><use href="#ico-layers"/></svg></div>
+            <div class="card-tag">Изоляция</div>
+            <h3 class="card-title">Изолированные сборки и аватарки</h3>
+            <p class="card-desc">
+              Поддержка Vanilla, Fabric, NeoForge и Quilt. Каждая сборка живёт в своей папке со своими мирами, скриншотами и пользовательской аватаркой 256×256 PNG.
+            </p>
+            <ul class="feature-bullets">
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Общий кэш библиотек для экономии места на диске</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Авто-масштабирование аватарок (.png/.jpg/.webp)</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Сброс обложки обратно на векторную иконку</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="feature-card">
+            <div class="card-icon-wrap icon-ely"><svg class="ui-ico ui-ico-md"><use href="#ico-user"/></svg></div>
+            <div class="card-tag">Аккаунты</div>
+            <h3 class="card-title">Поддержка Ely.by и оффлайн</h3>
+            <p class="card-desc">
+              Удобный раздел «Аккаунты» с карточкой профиля в нижней части сайдбара. Авторизация через Ely.by для отображения скинов и плащей или автономный вход без сети.
+            </p>
+            <ul class="feature-bullets">
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Скины и плащи Ely.by</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Быстрое переключение между профилями</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Полный оффлайн-режим без интернета</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="feature-card">
+            <div class="card-icon-wrap icon-security"><svg class="ui-ico ui-ico-md"><use href="#ico-shield"/></svg></div>
+            <div class="card-tag">Прозрачность</div>
+            <h3 class="card-title">Безопасность и контроль</h3>
+            <p class="card-desc">
+              Проверка целостности загружаемых файлов, выделенная вкладка «Логи и Консоль» и отсутствие рекламных баннеров или скрытых подписок.
+            </p>
+            <ul class="feature-bullets">
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Прозрачная консоль запуска и логов</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Обфускация релизной сборки через Obfuscar</span></li>
+              <li><svg class="bul-ico"><use href="#ico-check"/></svg><span>Без рекламы и платных ограничений</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ: ИНТЕРАКТИВНЫЙ ИИ-ПОМОЩНИК ==================== -->
+    <section class="section ai-showcase-section" id="ai-assistant">
+      <div class="container">
+        <div class="ai-box-grid">
+
+          <div class="ai-text-column">
+            <div class="section-tag tag-pink">
+              <svg class="ui-ico ui-ico-xs"><use href="#ico-bot"/></svg>
+              <span>ИИ-Помощник</span>
+            </div>
+            <h2 class="section-title">Mahiro-Helper — разберёт логи вместо вас</h2>
+            <p class="ai-description">
+              Открывается прямо из нижнего блока сайдбара. Помогает быстро понять причину вылета, найти конфликтующий мод и подобрать адекватный объём памяти без поиска по форумам.
+            </p>
+
+            <div class="ai-features-list">
+              <div class="ai-feat">
+                <div class="ai-feat-ico"><svg class="ui-ico"><use href="#ico-search"/></svg></div>
+                <div>
+                  <strong>Разбор Crash Logs</strong>
+                  <p>Помогает найти сбойный мод и причину ошибки запуска по тексту лога.</p>
+                </div>
+              </div>
+              <div class="ai-feat">
+                <div class="ai-feat-ico"><svg class="ui-ico"><use href="#ico-zap"/></svg></div>
+                <div>
+                  <strong>Подсказки по ОЗУ и JVM</strong>
+                  <p>Рекомендует безопасный размер памяти под конкретную сборку и объём RAM ПК.</p>
+                </div>
+              </div>
+              <div class="ai-feat">
+                <div class="ai-feat-ico"><svg class="ui-ico"><use href="#ico-heart"/></svg></div>
+                <div>
+                  <strong>Дружелюбный текстовый формат</strong>
+                  <p>Отвечает спокойно, коротко и по делу на русском языке.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive AI Simulator Widget (logic preserved) -->
+          <div class="ai-widget-column">
+            <div class="ai-chat-card">
+              <div class="ai-chat-header">
+                <div class="ai-chat-identity">
+                  <div class="ai-chat-avatar"><svg class="ui-ico"><use href="#ico-sakura"/></svg></div>
+                  <div>
+                    <div class="ai-chat-name">Mahiro-Helper</div>
+                    <div class="ai-chat-online"><span class="pulse-green"></span> Готова помочь</div>
+                  </div>
+                </div>
+                <div class="ai-chat-badge">Текстовый режим</div>
+              </div>
+
+              <div class="ai-chat-messages" id="aiChatBox">
+                <div class="chat-msg msg-ai">
+                  <div class="msg-author">Mahiro-Helper:</div>
+                  <div class="msg-bubble">
+                    Привет! Я встроенный помощник MahiroCraft. Выбери частый вопрос ниже или напиши свой, и я подскажу решение.
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-prompts-wrapper">
+                <span class="prompts-label">Попробуйте спросить:</span>
+                <div class="prompts-scroll">
+                  <button type="button" class="prompt-chip" onclick="askAiDemo('crash')">
+                    <svg class="ui-ico ui-ico-xs"><use href="#ico-alert"/></svg>
+                    <span>Exit Code 1</span>
+                  </button>
+                  <button type="button" class="prompt-chip" onclick="askAiDemo('ram')">
+                    <svg class="ui-ico ui-ico-xs"><use href="#ico-cpu"/></svg>
+                    <span>Сколько ОЗУ?</span>
+                  </button>
+                  <button type="button" class="prompt-chip" onclick="askAiDemo('conflict')">
+                    <svg class="ui-ico ui-ico-xs"><use href="#ico-conflict"/></svg>
+                    <span>Sodium и OptiFine</span>
+                  </button>
+                  <button type="button" class="prompt-chip" onclick="askAiDemo('shaders')">
+                    <svg class="ui-ico ui-ico-xs"><use href="#ico-sparkle"/></svg>
+                    <span>Как включить шейдеры?</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ai-input-bar">
+                <input type="text" id="aiCustomInput" placeholder="Задайте вопрос о модах, ОЗУ или крашах..." onkeydown="handleAiInput(event)">
+                <button type="button" class="btn-send-ai" onclick="submitCustomAi()" aria-label="Отправить">
+                  <svg class="ui-ico ui-ico-sm"><use href="#ico-send"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ: ТЕМЫ И КАСТОМИЗАЦИЯ ==================== -->
+    <section class="section customization-section" id="customization">
+      <div class="container">
+
+        <div class="section-header text-center">
+          <div class="section-tag">
+            <svg class="ui-ico ui-ico-xs"><use href="#ico-palette"/></svg>
+            <span>Персонализация</span>
+          </div>
+          <h2 class="section-title">3 базовые темы + секретная <code>???</code></h2>
+          <p class="section-subtitle">
+            Переключите стиль прямо здесь — сайт поддерживает те же три основные темы и живой ползунок скорости анимаций, что и сам лаунчер.
+          </p>
+        </div>
+
+        <div class="customizer-demo-card">
+          <div class="customizer-toolbar">
+
+            <!-- Option 1: Themes with sliding capsule -->
+            <div class="custom-control-group">
+              <span class="ctrl-label"><svg class="ui-ico ui-ico-xs"><use href="#ico-palette"/></svg> Тема оформления:</span>
+              <div class="segmented-control" id="themeSegmented">
+                <span class="seg-indicator" aria-hidden="true"></span>
+                <button type="button" class="seg-btn theme-select-btn active" data-theme-choice="sakura" onclick="setAppTheme('sakura')">
+                  <span class="theme-swatch sakura"></span>
+                  <span>Sakura</span>
+                </button>
+                <button type="button" class="seg-btn theme-select-btn" data-theme-choice="dark" onclick="setAppTheme('dark')">
+                  <span class="theme-swatch dark"></span>
+                  <span>Modern Dark</span>
+                </button>
+                <button type="button" class="seg-btn theme-select-btn" data-theme-choice="newyear" onclick="setAppTheme('newyear')">
+                  <span class="theme-swatch newyear"></span>
+                  <span>Новогодняя</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Option 2: Particle Effects with sliding capsule -->
+            <div class="custom-control-group">
+              <span class="ctrl-label"><svg class="ui-ico ui-ico-xs"><use href="#ico-sparkle"/></svg> Частицы:</span>
+              <div class="segmented-control" id="particleSegmented">
+                <span class="seg-indicator" aria-hidden="true"></span>
+                <button type="button" class="seg-btn particle-choice-btn active" data-particle-choice="sakura" onclick="setParticleMode('sakura')">
+                  <svg class="ui-ico ui-ico-xs"><use href="#ico-flower-line"/></svg>
+                  <span>Сакура</span>
+                </button>
+                <button type="button" class="seg-btn particle-choice-btn" data-particle-choice="snow" onclick="setParticleMode('snow')">
+                  <svg class="ui-ico ui-ico-xs"><use href="#ico-snowflake"/></svg>
+                  <span>Снежинки</span>
+                </button>
+                <button type="button" class="seg-btn particle-choice-btn" data-particle-choice="none" onclick="setParticleMode('none')">
+                  <svg class="ui-ico ui-ico-xs"><use href="#ico-ban"/></svg>
+                  <span>Выкл</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Option 3: Live Animation Speed Slider -->
+            <div class="custom-control-group">
+              <span class="ctrl-label">
+                <svg class="ui-ico ui-ico-xs"><use href="#ico-sliders"/></svg>
+                Скорость анимаций: <strong class="speed-readout" data-speed-readout>1.0×</strong>
+              </span>
+              <div class="slider-wrap">
+                <span class="slider-bound">0.5×</span>
+                <input type="range" class="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" data-speed-slider aria-label="Скорость анимаций на сайте">
+                <span class="slider-bound">2.0×</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Palette Showcase Grid: 3 base + 1 hidden spoiler -->
+          <div class="preview-palette-showcase">
+            <div class="palette-card theme-sakura-card" onclick="setAppTheme('sakura')" role="button" tabindex="0">
+              <div class="p-header">
+                <span class="p-title"><svg class="ui-ico ui-ico-xs"><use href="#ico-sakura"/></svg> Sakura</span>
+                <span class="p-tag">Основная</span>
+              </div>
+              <p class="p-desc">Светлая пастельная тема с мягкими розово-голубыми градиентами, чистыми карточками и тонкими рамками.</p>
+              <div class="p-swatches">
+                <span class="swatch" style="background: #FFF6FA;"></span>
+                <span class="swatch" style="background: #FFB7CE;"></span>
+                <span class="swatch" style="background: #FF6F96;"></span>
+                <span class="swatch" style="background: #9BD3F7;"></span>
+              </div>
+            </div>
+
+            <div class="palette-card theme-dark-card" onclick="setAppTheme('dark')" role="button" tabindex="0">
+              <div class="p-header">
+                <span class="p-title"><svg class="ui-ico ui-ico-xs"><use href="#ico-moon"/></svg> Modern Dark</span>
+                <span class="p-tag">Тёмная</span>
+              </div>
+              <p class="p-desc">Графитово-тёмная палитра с аккуратным контрастом, розовыми и холодно-голубыми акцентами для комфортной работы ночью.</p>
+              <div class="p-swatches">
+                <span class="swatch" style="background: #13151B;"></span>
+                <span class="swatch" style="background: #1C1F28;"></span>
+                <span class="swatch" style="background: #FF7597;"></span>
+                <span class="swatch" style="background: #8FC8F5;"></span>
+              </div>
+            </div>
+
+            <div class="palette-card theme-newyear-card" onclick="setAppTheme('newyear')" role="button" tabindex="0">
+              <div class="p-header">
+                <span class="p-title"><svg class="ui-ico ui-ico-xs"><use href="#ico-pine"/></svg> Новогодняя</span>
+                <span class="p-tag tag-ice">Зимняя</span>
+              </div>
+              <p class="p-desc">Глубокая зимняя ночь с морозными фонами, векторной еловой веткой и мягкой гирляндой с пониженной нагрузкой.</p>
+              <div class="p-swatches">
+                <span class="swatch" style="background: #0F172A;"></span>
+                <span class="swatch" style="background: #1A2742;"></span>
+                <span class="swatch" style="background: #7DD3FC;"></span>
+                <span class="swatch" style="background: #FCD34D;"></span>
+              </div>
+            </div>
+
+            <div class="palette-card theme-mystery-card">
+              <div class="p-header">
+                <span class="p-title"><svg class="ui-ico ui-ico-xs"><use href="#ico-mystery"/></svg> ???</span>
+                <span class="p-tag tag-mystery">Скрытая тема</span>
+              </div>
+              <p class="p-desc">Четвёртая дополнительная тема скрыта по умолчанию. Включается в настройках лаунчера или под спойлером <code>???</code> в установщике.</p>
+              <div class="p-swatches">
+                <span class="swatch mystery-sw">?</span>
+                <span class="swatch mystery-sw">?</span>
+                <span class="swatch mystery-sw">?</span>
+                <span class="swatch mystery-sw">?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ: FAQ ==================== -->
+    <section class="section faq-section" id="faq">
+      <div class="container max-w-4xl">
+
+        <div class="section-header text-center">
+          <div class="section-tag">
+            <svg class="ui-ico ui-ico-xs"><use href="#ico-help"/></svg>
+            <span>Вопросы и ответы</span>
+          </div>
+          <h2 class="section-title">Часто задаваемые вопросы</h2>
+          <p class="section-subtitle">
+            Коротко о технологиях, замерах производительности, версиях установщика и аккаунтах.
+          </p>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item active">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-num">01</span>
+              <span class="faq-title">На чём написан лаунчер и сколько он потребляет?</span>
+              <span class="faq-chevron"><svg class="ui-ico ui-ico-sm"><use href="#ico-chevron-down"/></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="answer-inner">
+                MahiroCraft написан на <strong>C#</strong>, <strong>WPF</strong> и <strong>.NET 10</strong> (Self-Contained сборка для Windows 10/11 x64 с обфускацией Obfuscar) — без Electron и встроенного браузера.
+                По реальным замерам в Task Manager лаунчер занимает около <strong>100 МБ ОЗУ в простое</strong>; с включёнными эффектами — около <strong>0.4% CPU и 2.8% GPU</strong> в активном окне (на RTX 5060), а при сворачивании или потере фокуса эффекты встают на автопаузу (<strong>0% CPU / 0% GPU</strong>).
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-num">02</span>
+              <span class="faq-title">Чем отличаются Setup.exe и Portable.zip?</span>
+              <span class="faq-chevron"><svg class="ui-ico ui-ico-sm"><use href="#ico-chevron-down"/></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="answer-inner">
+                <strong>MahiroCraft_v1.0.1_Setup.exe</strong> (~280 МБ, точный размер ~279.9 МБ) — единый установщик в стиле Sakura с динамическим расчётом места: около <strong>157 МБ</strong> в базовом варианте и около <strong>223 МБ</strong> при выборе скрытой темы под спойлером <code>???</code>.<br>
+                <strong>MahiroCraft_v1.0.1_Portable.zip</strong> (~64 МБ) — лёгкая портативная сборка с тремя базовыми темами: распакуйте в любую папку и запускайте.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-num">03</span>
+              <span class="faq-title">Лаунчер платный?</span>
+              <span class="faq-chevron"><svg class="ui-ico ui-ico-sm"><use href="#ico-chevron-down"/></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="answer-inner">
+                <strong>MahiroCraft полностью бесплатен</strong> — без рекламы, платных подписок и скрытых ограничений.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-num">04</span>
+              <span class="faq-title">Нужна ли лицензия Minecraft? Как работают скины?</span>
+              <span class="faq-chevron"><svg class="ui-ico ui-ico-sm"><use href="#ico-chevron-down"/></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="answer-inner">
+                Лицензия не обязательна. Лаунчер поддерживает вход через <strong>Ely.by</strong> (скины и плащи), а также классический оффлайн-режим без подключения к сети.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span class="faq-num">05</span>
+              <span class="faq-title">Какие загрузчики модов и версии поддерживаются?</span>
+              <span class="faq-chevron"><svg class="ui-ico ui-ico-sm"><use href="#ico-chevron-down"/></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="answer-inner">
+                Релиз v1.0.1 готов к <strong>Minecraft 26.3</strong> и поддерживает изолированные сборки с загрузчиками:
+                <ul class="faq-inline-list">
+                  <li><strong>Vanilla</strong> — чистый клиент;</li>
+                  <li><strong>Fabric</strong> — лёгкий и быстрый загрузчик для оптимизации и шейдеров;</li>
+                  <li><strong>NeoForge</strong> — для крупных контентных сборок;</li>
+                  <li><strong>Quilt</strong> — модульный загрузчик.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ: СООБЩЕСТВО И АВТОР ==================== -->
+    <section class="section community-section" id="community">
+      <div class="container">
+
+        <div class="section-header text-center">
+          <div class="section-tag tag-pink">
+            <svg class="ui-ico ui-ico-xs"><use href="#ico-users"/></svg>
+            <span>Сообщество</span>
+          </div>
+          <h2 class="section-title">Создатель и Сообщество</h2>
+          <p class="section-subtitle">
+            Присоединяйтесь к Discord-серверу, следите за обновлениями, делитесь сборками и присылайте обратную связь.
+          </p>
+        </div>
+
+        <div class="community-grid">
+          <!-- Developer Card -->
+          <div class="author-card">
+            <div class="author-banner">
+              <div class="author-avatar-badge">
+                <div class="author-avatar-circle">
+                  <svg class="ui-ico ui-ico-xl"><use href="#ico-sakura"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="author-card-content">
+              <div class="author-meta">
+                <h3 class="author-name">_Mah1r0_</h3>
+                <span class="author-role">Создатель и разработчик</span>
+              </div>
+              <p class="author-bio">
+                Разрабатываю MahiroCraft на C#, WPF и .NET 10 как аккуратную, лёгкую и приятную альтернативу тяжёлым Electron-лаунчерам.
+              </p>
+              <div class="author-skills">
+                <span class="skill-chip">C# / .NET 10</span>
+                <span class="skill-chip">WPF / XAML</span>
+                <span class="skill-chip">Obfuscar</span>
+                <span class="skill-chip">Windows x64</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discord Card -->
+          <div class="discord-card-featured">
+            <div class="discord-header">
+              <div class="discord-guild-info">
+                <div class="guild-avatar"><svg class="ui-ico ui-ico-md"><use href="#ico-discord"/></svg></div>
+                <div>
+                  <h3 class="guild-title">MahiroCraft Community</h3>
+                  <div class="guild-online">
+                    <span class="dot-green"></span>
+                    <span>Официальный сервер проекта</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="discord-body">
+              <p class="discord-desc">
+                Главный хаб проекта: объявления о релизах, обмен сборками, обсуждение тем оформления, идеи и техподдержка.
+              </p>
+
+              <div class="discord-channels-preview">
+                <div class="dc-chan"><svg class="ui-ico ui-ico-xs"><use href="#ico-megaphone"/></svg> #новости-релизы</div>
+                <div class="dc-chan"><svg class="ui-ico ui-ico-xs"><use href="#ico-layers"/></svg> #сборки</div>
+                <div class="dc-chan"><svg class="ui-ico ui-ico-xs"><use href="#ico-sparkle"/></svg> #идеи-предложения</div>
+                <div class="dc-chan"><svg class="ui-ico ui-ico-xs"><use href="#ico-chat"/></svg> #техподдержка</div>
+              </div>
+
+              <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer" class="btn btn-discord btn-sheen w-full">
+                <svg class="discord-svg-btn"><use href="#ico-discord"/></svg>
+                <span>Присоединиться к Discord</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Socials Row (real Discord + honestly marked "Скоро" badges) -->
+        <div class="socials-links-row">
+          <span class="socials-label">Каналы проекта:</span>
+          <div class="social-buttons">
+            <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer" class="social-link-btn discord-theme">
+              <svg class="ui-ico ui-ico-sm"><use href="#ico-discord"/></svg>
+              <span>Discord Сервер</span>
+            </a>
+
+            <span class="social-link-btn is-soon" aria-disabled="true" title="Ссылка появится позже">
+              <svg class="ui-ico ui-ico-sm"><use href="#ico-telegram"/></svg>
+              <span>Telegram</span>
+              <span class="soon-badge">Скоро</span>
+            </span>
+
+            <span class="social-link-btn is-soon" aria-disabled="true" title="Ссылка появится позже">
+              <svg class="ui-ico ui-ico-sm"><use href="#ico-github"/></svg>
+              <span>GitHub</span>
+              <span class="soon-badge">Скоро</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top-row">
+        <div class="footer-brand">
+          <div class="logo-text-group">
+            <svg class="ui-ico ui-ico-sm footer-sakura"><use href="#ico-sakura"/></svg>
+            <span class="logo-title">Mahiro<span>Craft</span></span>
+            <span class="badge-dotnet">v1.0.1 • .NET 10</span>
+          </div>
+          <p class="footer-desc">
+            Независимый Minecraft-лаунчер на C#, WPF и .NET 10 для Windows 10/11 x64. Эстетика Sakura, Modern Dark и Новогодняя.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Навигация</h4>
+            <a href="#about">О лаунчере</a>
+            <a href="#whats-new">Что нового</a>
+            <a href="#features">Возможности</a>
+            <a href="#ai-assistant">ИИ-Помощник</a>
+            <a href="#faq">FAQ</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Сообщество</h4>
+            <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer">Discord Сервер</a>
+            <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer">Новости и патчи</a>
+            <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer">Баг-репорты</a>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-col-title">Документы</h4>
+            <button type="button" class="footer-link-btn" onclick="openModal('privacyModal')">Политика конфиденциальности</button>
+            <button type="button" class="footer-link-btn" onclick="openModal('termsModal')">Условия использования</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom-row">
+        <p class="copyright-text">
+          © 2026 MahiroCraft. Разработано <strong>_Mah1r0_</strong>. Не является официальным продуктом Mojang или Microsoft.
+        </p>
+        <p class="mojang-disclaimer">
+          MahiroCraft не аффилирован с Mojang Studios или Microsoft. Minecraft является зарегистрированной торговой маркой Mojang AB.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: СКАЧИВАНИЕ ЛАУНЧЕРА ==================== -->
+  <div class="modal-overlay" id="downloadModal" onclick="closeModalOnBackdrop(event, 'downloadModal')">
+    <div class="modal-dialog modal-download-dialog" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+
+      <!-- MAIN VIEW: DOWNLOAD & CONSENT -->
+      <div id="dlMainView">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon-box"><svg class="ui-ico"><use href="#ico-sakura"/></svg></span>
+            <div>
+              <h3 class="modal-title" id="downloadModalTitle">Скачивание MahiroCraft Launcher</h3>
+              <span class="modal-sub">v1.0.1 Release • C# / WPF / .NET 10 • Windows 10/11 x64</span>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closeModal('downloadModal')" aria-label="Закрыть">
+            <svg class="ui-ico ui-ico-sm"><use href="#ico-close"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="info-alert-banner">
+            <span class="alert-icon"><svg class="ui-ico ui-ico-sm"><use href="#ico-info"/></svg></span>
+            <div class="alert-text">
+              <strong>Перед установкой</strong>
+              <p>Выберите формат загрузки и подтвердите согласие с правилами использования клиента.</p>
+            </div>
+          </div>
+
+          <div class="download-specs-grid">
+            <div class="spec-card">
+              <span class="spec-lbl">Платформа</span>
+              <strong>Windows 10/11 x64</strong>
+            </div>
+            <div class="spec-card">
+              <span class="spec-lbl">Сборка</span>
+              <strong>Self-Contained</strong>
+            </div>
+            <div class="spec-card">
+              <span class="spec-lbl">Стек</span>
+              <strong>C# • WPF • .NET 10</strong>
+            </div>
+            <div class="spec-card">
+              <span class="spec-lbl">Защита</span>
+              <strong>Obfuscar</strong>
+            </div>
+          </div>
+
+          <!-- File Selection Selector -->
+          <div class="dl-format-selector">
+            <div class="format-option active" id="formatExeOption" onclick="selectDownloadFormat('exe')" role="radio" aria-checked="true" tabindex="0">
+              <div class="format-radio"><span class="radio-dot"></span></div>
+              <div class="format-info">
+                <div class="format-title-row">
+                  <strong class="format-filename">MahiroCraft_v1.0.1_Setup.exe</strong>
+                  <span class="badge-size">~280 МБ</span>
+                  <span class="badge-rec">Рекомендуется</span>
+                </div>
+                <span class="format-desc">Единый установщик в стиле Sakura (~279.9 МБ). Динамический расчёт места: ~157 МБ базово, ~223 МБ со скрытой темой под спойлером <code>???</code>.</span>
+              </div>
+            </div>
+
+            <div class="format-option" id="formatZipOption" onclick="selectDownloadFormat('zip')" role="radio" aria-checked="false" tabindex="0">
+              <div class="format-radio"><span class="radio-dot"></span></div>
+              <div class="format-info">
+                <div class="format-title-row">
+                  <strong class="format-filename">MahiroCraft_v1.0.1_Portable.zip</strong>
+                  <span class="badge-size">~64 МБ</span>
+                  <span class="badge-port">Portable</span>
+                </div>
+                <span class="format-desc">Лёгкая портативная версия с 3 базовыми темами (Sakura, Modern Dark, Новогодняя) — распакуйте в любую папку.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mandatory Consent Checkbox -->
+          <div class="consent-checkbox-wrap" id="consentWrap">
+            <label class="consent-label" for="legalConsentCheckbox">
+              <input type="checkbox" id="legalConsentCheckbox" onchange="handleConsentToggle(this)">
+              <span class="custom-check-box" id="customCheckBox">
+                <svg class="check-mark"><use href="#ico-check"/></svg>
+              </span>
+              <span class="consent-desc">
+                Я прочитал(а) и принимаю
+                <a href="#" class="legal-popup-link" onclick="showLegalInDownload(event, 'terms')">Условия использования</a>
+                и
+                <a href="#" class="legal-popup-link" onclick="showLegalInDownload(event, 'privacy')">Политику конфиденциальности</a>
+                проекта MahiroCraft
+              </span>
+            </label>
+          </div>
+
+          <div class="dl-mojang-notice">
+            <span class="notice-icon"><svg class="ui-ico ui-ico-xs"><use href="#ico-scale"/></svg></span>
+            <p>MahiroCraft не связан с Mojang AB или Microsoft. Игра Minecraft является собственностью Mojang Studios.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer dl-modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('downloadModal')">
+            <span>Отмена</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm btn-sheen btn-confirm-download" id="btnConfirmDownload" onclick="handleConfirmedDownload()">
+            <svg class="dl-icon-btn"><use href="#ico-download"/></svg>
+            <span>Подтвердить и скачать</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- IN-MODAL LEGAL VIEW -->
+      <div id="dlLegalView" style="display: none;">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <button type="button" class="btn-back-legal" onclick="backToDownloadView()" aria-label="Назад">
+              <svg class="ui-ico ui-ico-xs"><use href="#ico-arrow-left"/></svg>
+              <span>Назад</span>
+            </button>
+            <h3 class="modal-title" id="dlLegalTitle">Юридическая информация</h3>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closeModal('downloadModal')" aria-label="Закрыть">
+            <svg class="ui-ico ui-ico-sm"><use href="#ico-close"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body modal-scrollable-body" id="dlLegalContent"></div>
+
+        <div class="modal-footer dl-modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="backToDownloadView()">
+            <span>Вернуться назад</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm btn-sheen" onclick="acceptLegalAndReturn()">
+            <svg class="ui-ico ui-ico-xs"><use href="#ico-check"/></svg>
+            <span>Принять и вернуться</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ==================== -->
+  <!-- VERIFY BEFORE PUBLISH: проверить формулировки о Windows DPAPI и обезличивании путей в реальном коде лаунчера -->
+  <div class="modal-overlay" id="privacyModal" onclick="closeModalOnBackdrop(event, 'privacyModal')">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon-box"><svg class="ui-ico"><use href="#ico-lock"/></svg></span>
+          <div>
+            <h3 class="modal-title" id="privacyModalTitle">Политика конфиденциальности</h3>
+            <span class="modal-sub">MahiroCraft Launcher v1.0.1 • Редакция 2026 года</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('privacyModal')" aria-label="Закрыть">
+          <svg class="ui-ico ui-ico-sm"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body modal-scrollable-body">
+        <h4>1. Общие положения</h4>
+        <p>
+          Данная Политика описывает, какие данные обрабатываются при использовании независимого клиента <strong>MahiroCraft Launcher</strong>, разработанного автором <strong>_Mah1r0_</strong>.
+        </p>
+
+        <h4>2. Какие данные мы НЕ собираем</h4>
+        <ul>
+          <li>Мы <strong>не собираем</strong> пароли, платёжные данные, историю браузера или личные файлы пользователя.</li>
+          <li>Мы <strong>не продаём</strong> и не передаём пользовательские данные рекламным сетям или брокерам.</li>
+          <li>В лаунчере нет рекламных трекеров.</li>
+        </ul>
+
+        <h4>3. Авторизация и сторонние сервисы</h4>
+        <p>
+          — <strong>Ely.by</strong>: авторизация выполняется через официальные API сервиса Ely.by. Токены сессии сохраняются локально на компьютере пользователя <em>(механизм шифрования / Windows DPAPI — рекомендуется сверить с текущей реализацией кода)</em>.<br>
+          — <strong>Modrinth</strong>: запросы к каталогу модов, шейдеров и ресурспаков отправляются напрямую к публичному Modrinth API.<br>
+          — <strong>Mojang / Microsoft</strong>: игровые библиотеки и ассеты загружаются напрямую с официальных CDN Mojang.
+        </p>
+
+        <h4>4. ИИ-Помощник (Mahiro-Helper)</h4>
+        <p>
+          При обращении к ИИ-помощнику передаётся текст запроса или фрагмент лога, который пользователь отправляет для диагностики. <em>(Автоматическое обезличивание системных путей Windows — рекомендуется сверить с текущей реализацией кода.)</em>
+        </p>
+
+        <h4>5. Контакты</h4>
+        <p>
+          По вопросам конфиденциальности обращайтесь к разработчику в Discord: <a href="https://discord.gg/RmEYpcjnNT" target="_blank" rel="noopener noreferrer">https://discord.gg/RmEYpcjnNT</a>.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('privacyModal')">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: УСЛОВИЯ ИСПОЛЬЗОВАНИЯ ==================== -->
+  <div class="modal-overlay" id="termsModal" onclick="closeModalOnBackdrop(event, 'termsModal')">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon-box"><svg class="ui-ico"><use href="#ico-file"/></svg></span>
+          <div>
+            <h3 class="modal-title" id="termsModalTitle">Условия использования</h3>
+            <span class="modal-sub">MahiroCraft Launcher v1.0.1 • Правила и положения</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('termsModal')" aria-label="Закрыть">
+          <svg class="ui-ico ui-ico-sm"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body modal-scrollable-body">
+        <h4>1. Статус проекта и отказ от ответственности</h4>
+        <p>
+          <strong>MahiroCraft</strong> является независимым проектом, разработанным <strong>_Mah1r0_</strong>.
+          Продукт не является официальным программным обеспечением Mojang Studios, Xbox Game Studios или Microsoft Corporation, а также не аффилирован и не одобрен ими.
+        </p>
+        <p>
+          Minecraft является зарегистрированной торговой маркой Mojang AB. Все товарные знаки, моды и ассеты принадлежат их законным правообладателям.
+        </p>
+
+        <h4>2. Использование программного обеспечения</h4>
+        <p>
+          Лаунчер предоставляется по принципу <em>«как есть» (AS IS)</em>, без явных или подразумеваемых гарантий. Разработчик не несёт ответственности за конфликты сторонних пользовательских модов, сбои драйверов или потерю несохранённых миров.
+        </p>
+
+        <h4>3. Запрещённые действия</h4>
+        <p>
+          Запрещается модифицировать дистрибутив лаунчера с целью внедрения вредоносного кода или распространять изменённые сборки от лица автора <strong>_Mah1r0_</strong>.
+        </p>
+
+        <h4>4. Изменения условий</h4>
+        <p>
+          Условия могут обновляться по мере развития проекта. Актуальная редакция публикуется на данном сайте и объявляется в Discord-сервере.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('termsModal')">Принять условия</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
